@@ -1,0 +1,10 @@
+{
+  // Cloudflare account monhpb1999 (previous: 581a6e44… / nah1310z)
+  "name": "minh-khoa-quan-ly",
+  "account_id": "9ad8cb26fcf0772f10826cad64b05dc8",
+  "compatibility_date": "2026-11-06",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

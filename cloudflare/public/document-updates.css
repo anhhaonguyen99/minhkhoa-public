@@ -1,0 +1,142 @@
+.pallet-add-card{width:min(560px,96vw)}
+.pallet-add-price{margin:4px 0 18px;color:var(--muted);font-size:13px}
+.detail-card{width:min(1000px,96vw)}
+.detail-table-wrap{overflow-x:auto}
+.detail-table-wrap .data-table{min-width:660px}
+.document-totals{max-width:420px;margin:18px 0 0 auto;border-top:1px solid var(--line);padding-top:10px}
+.document-totals>div{display:flex;justify-content:space-between;gap:14px;padding:6px 0}
+.document-totals .document-balance{border-top:1px solid var(--line);font-weight:750}
+.sale-edit-line{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(145px,1.2fr) 92px 110px 32px;gap:8px;align-items:end;margin-bottom:10px}
+.sale-edit-line label{margin:0;min-width:0}
+.sale-edit-line select,.sale-edit-line input{min-width:0;width:100%}
+.sale-edit-line [data-sale-rm]{height:38px;padding:0;font-size:18px}
+.sale-edit-payment{margin-top:16px}
+.sale-edit-summary{background:#eef6ff;border-radius:9px;padding:12px;margin:12px 0;font-weight:700}
+@media(max-width:700px){.sale-edit-line{grid-template-columns:1fr 1fr}.sale-edit-line label:first-child,.sale-edit-line label:nth-child(2){grid-column:span 2}.sale-edit-line [data-sale-rm]{align-self:end}}
+/* Phiếu thu / chi đã huỷ: còn số phiếu, không tính tiền */
+.cancelled-badge{background:#fde8e8;color:#a32020}
+.voucher-cancelled td{color:#8a94a6}
+.voucher-cancelled td.money{text-decoration:line-through}
+input[data-money]{font-variant-numeric:tabular-nums}
+/* Tổng theo từng đơn vị (bảng Hàng hoá) */
+.tt-unit-sum{display:block;white-space:nowrap}
+/* Ô mã hàng ở bảng Nhập hàng rộng hơn */
+.purchase-table .pt-code{min-width:240px}
+.search-combo-option{white-space:normal}
+/* Popup xác nhận xuất Excel */
+.export-confirm .export-sheet{border:1px solid #d9e3ef;border-radius:10px;margin:12px 0;padding:8px 12px}
+.export-confirm .export-cols{display:flex;flex-wrap:wrap;gap:6px 16px;max-height:240px;overflow:auto}
+.export-confirm .export-cols label{display:flex;gap:6px;align-items:center;font-size:14px}
+.export-confirm form>label input{width:100%}
+/* TẠM THỜI: form Khách hàng thanh toán nhiều dòng (multi-payment.js) */
+.multi-pay-dialog .commerce-dialog,.commerce-dialog.multi-pay-dialog{width:min(1100px,96vw)}
+.multi-pay-table input,.multi-pay-table select{width:100%;min-width:0;padding:7px 8px;border:1px solid #cbd7e5;border-radius:7px;background:#fff;font:inherit}
+.multi-pay-table input[name="amount"]{text-align:right;min-width:120px}
+.multi-pay-table td{vertical-align:middle;padding:6px}
+.multi-pay-table select[name="accountId"]{min-width:160px}
+/* Bảng rộng: kéo ngang được, thêm thanh kéo ở trên (table-tools.js topScrollbars) */
+.data-card,.customer-table-wrap{overflow-x:auto}
+.hscroll-top{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}
+.hscroll-top>div{height:1px}
+.hscroll-top[hidden]{display:none}
+/* Trang Khách hàng: lọc kho */
+.cust-kho-tabs{display:inline-flex;gap:6px;flex-wrap:wrap;margin-right:10px}
+/* Phiếu trả không cần hoá đơn (free-return.js) */
+.commerce-dialog.free-return-dialog{width:min(1000px,96vw)}
+.free-return-table input,.free-return-table select{width:100%;min-width:0;padding:7px 8px;border:1px solid #cbd7e5;border-radius:7px;background:#fff;font:inherit}
+.free-return-table td:first-child{min-width:280px}
+.free-return-table input[data-ret-qty],.free-return-table input[data-ret-price]{text-align:right;min-width:110px}
+/* Popup công nợ: thanh lọc treo trên cùng khi cuộn, Xuất Excel góc phải; nút có biểu tượng */
+.commerce-body .filters.debt-sticky-bar{position:sticky;top:-18px;z-index:6;background:#fff;margin:-18px -22px 10px;padding:12px 22px;border-bottom:1px solid #dce4ee;border-radius:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 6px 10px -8px #142c4940}
+.commerce-body .debt-sticky-bar .debt-export-btn{margin-left:auto}
+.debt-icon-actions .btn{display:inline-flex;align-items:center;gap:7px}
+.debt-icon-actions svg{width:19px;height:19px;flex:none}
+.debt-doc-hint{margin:4px 0 8px;font-size:13px}
+@media(max-width:900px){.commerce-body .filters.debt-sticky-bar{top:-12px;margin:-12px -12px 10px;padding:10px 12px}}
+/* Trang Chứng từ: dòng 1 = kỳ, loại, trạng thái, ô tìm, Lọc; dòng 2 chia đôi = khách hàng | mã hàng */
+.modern-page .doc-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.modern-page .doc-filters .doc-search{flex:1 1 150px;min-width:140px;width:auto}
+.modern-page .doc-filter-split{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.modern-page .doc-filter-split .search-combo{min-width:0}
+#doc-list .doc-party-cell{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.modern-page .doc-filter-split{grid-template-columns:1fr}}
+/* Mẫu phiếu thu / chi nhiều phiếu (cash-lines.js): mỗi phiếu một thẻ 2 dòng, hộp thoại rộng */
+.commerce-dialog.cash-lines-dialog{width:min(1500px,98vw);max-height:95dvh}
+.cash-lines{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.cash-line{border:1px solid #d5e1ee;border-radius:12px;padding:14px 16px;background:#f8fbff}
+.cash-line label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#4b5b73;min-width:0}
+.cash-line input,.cash-line select{width:100%;min-height:42px;font-size:15px;font-weight:400}
+.cash-line .search-combo-input{min-height:42px;font-size:15px}
+.cash-line-main{display:grid;grid-template-columns:170px 220px 230px minmax(240px,1fr) 190px;gap:12px}
+.cash-line-more{display:grid;grid-template-columns:260px 170px minmax(200px,1fr) 44px;gap:12px;margin-top:10px;align-items:end}
+.cash-line .cl-amount input{text-align:right;font-weight:700}
+.cash-line .cl-no small{font-weight:400;color:#7a879b;min-height:0}
+.cash-line .cl-rm{height:42px;padding:0}
+.cash-line-pair{margin:8px 0 0;font-size:13px}
+.cash-lines-foot{display:flex;align-items:center;gap:16px}.cash-lines-sum{margin-left:auto;font-size:17px}
+@media(max-width:1100px){.cash-line-main{grid-template-columns:1fr 1fr 1fr}.cash-line-main .cl-who{grid-column:span 2}.cash-line-more{grid-template-columns:1fr 1fr 44px}.cash-line-more .cl-note{grid-column:1/3}}
+@media(max-width:650px){.cash-line-main,.cash-line-more{grid-template-columns:1fr}.cash-line-main .cl-who,.cash-line-more .cl-note{grid-column:auto}}
+/* Nhập phiếu thu chi KiotViet */
+.commerce-dialog.kv-import-dialog{width:min(1200px,96vw)}
+.kv-import-dialog h3{margin:18px 0 6px;font-size:16px}
+.kv-file-btn{display:inline-flex;cursor:pointer}
+.kv-party-table{max-height:420px}
+.kv-party-table tr.kv-missing td{background:#fff4e5}
+.kv-party-table .search-combo{min-width:260px}
+.kv-result{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 4px;padding:12px 14px;background:#edf6ff;border-radius:9px}
+.kv-newbank{display:flex;gap:8px;align-items:center;margin-top:8px}
+.prefix-cell{white-space:nowrap}.prefix-cell input{width:70px;text-transform:uppercase;margin-right:4px}
+/* Popup công nợ khách: nút sửa thông tin cạnh tên */
+.commerce-dialog>header .cust-edit-btn{margin:0 auto 0 14px;font-size:13px;width:auto;height:auto;background:#fff;border:1px solid #c9d8ea;padding:6px 12px;border-radius:8px}
+/* Menu chọn mẫu phiếu thu / chi: tiền mặt / tài khoản */
+.cash-new-menu{position:fixed;z-index:400;background:#fff;border:1px solid #d3dfec;border-radius:12px;box-shadow:0 12px 32px #142c4930;padding:6px;min-width:250px;display:flex;flex-direction:column}
+.cash-new-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:#fff;border-radius:8px;padding:11px 14px;cursor:pointer;font:inherit;color:#172033}
+.cash-new-menu button:hover,.cash-new-menu button:focus{background:#e7f2ff;outline:none}
+.cash-new-menu b{font-size:15px}.cash-new-menu small{color:#687386;font-size:12px}
+/* Mẫu phiếu thu / chi (cash-voucher-form.js): 2 cột như KiotViet */
+.commerce-dialog.voucher-dialog{width:min(1000px,96vw)}
+.voucher-dialog .commerce-dialog>header,.commerce-dialog.voucher-dialog>header{border-bottom:0}
+.voucher-form .vf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+.voucher-form label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#2b3445;min-width:0}
+.voucher-form label[hidden],.voucher-form [data-row][hidden]{display:none}
+.voucher-form input:not([type=checkbox]),.voucher-form select,.voucher-form textarea{width:100%;min-height:44px;font-size:16px;border:1px solid #cfd8e3;border-radius:8px;padding:9px 14px;background:#fff}
+.voucher-form textarea{min-height:96px;resize:vertical}
+.voucher-form .search-combo-input{min-height:44px;font-size:16px}
+.voucher-form .vf-wide{grid-column:1/-1}
+.voucher-form .vf-amount{text-align:right;font-weight:600}
+.voucher-form .vf-label-line{display:flex;justify-content:space-between;align-items:center}
+.voucher-form .vf-label-line .link-btn{font-size:14px}
+.voucher-form .vf-check{flex-direction:row;align-items:center;gap:10px;margin-top:22px;font-size:16px}
+.voucher-form .vf-check input{width:20px;height:20px;accent-color:#2463eb}
+.voucher-form .vf-check:has(input:disabled){color:#8a94a6}
+.voucher-form .vf-info{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid #555;border-radius:50%;font-size:13px;cursor:help}
+.voucher-form .vf-check-note{margin:6px 0 0 30px;font-size:13px}
+.voucher-form .vf-actions{border-top:1px solid #e3e8ef;margin-top:18px;padding-top:16px}
+.voucher-form .vf-actions .btn{min-width:96px;min-height:46px;font-size:16px}
+@media(max-width:700px){.voucher-form .vf-grid{grid-template-columns:1fr}}
+/* Ô ngày hiện dd/mm/yyyy (date-field.js): ô gốc trong suốt, chữ định dạng VN đè lên */
+.vn-date{position:relative;display:inline-flex;max-width:100%;vertical-align:middle;min-width:0}
+.vn-date>input{flex:1 1 auto;min-width:0}
+.vn-date>input::-webkit-datetime-edit{opacity:0}
+.vn-date>input{color:transparent}
+.vn-date-text{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;overflow:hidden;max-width:calc(100% - 44px)}
+.vn-date-empty .vn-date-text{opacity:.5}
+.vn-date-disabled .vn-date-text{opacity:.6}
+/* Popup công nợ một khách: thanh trên cùng 2 dòng (lọc kho + 4 nút; kỳ + loại chứng từ) */
+.commerce-body .debt-sticky-bar.debt-bar2{position:sticky;top:-18px;z-index:6;background:#fff;margin:-18px -22px 12px;padding:10px 22px;border-bottom:1px solid #dce4ee;box-shadow:0 6px 10px -8px #142c4940;display:flex;flex-direction:column;gap:8px}
+.debt-bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.debt-bar-row.filters-row label{font-size:13px}
+.debt-bar-row.filters-row input,.debt-bar-row.filters-row select{padding:6px 8px}
+.debt-act-cluster{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.debt-act-cluster .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px}
+.debt-act-cluster svg{width:18px;height:18px;flex:none}
+.seg{display:inline-flex;border:1px solid #c9d8ea;border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 14px;font:inherit;font-size:14px;color:#3a4a63;cursor:pointer;border-right:1px solid #dce6f2}
+.seg button:last-child{border-right:0}
+.seg button.on{background:#0877e8;color:#fff;font-weight:600}
+@media(max-width:900px){.commerce-body .debt-sticky-bar.debt-bar2{top:-12px;margin:-12px -12px 10px;padding:8px 12px}.debt-act-cluster{margin-left:0}}
+/* Sổ quỹ: tiêu đề danh sách phiếu + bộ lọc phiếu thu / chi, loại thu / chi */
+.cash-list-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 8px}
+.cash-list-head h3{margin:0}.cash-list-head h3 small{display:inline!important;margin-left:10px;font-weight:400;font-size:13px;color:#687386}
+.cash-list-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cash-list-filter select{min-height:36px;border:1px solid #c9d8ea;border-radius:9px;padding:6px 10px;font:inherit;font-size:14px;background:#fff;max-width:260px}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Minh Khoa — quản lý bán hàng, nhập xuất tồn và công nợ." />
+  <title>Minh Khoa · Quản lý kho</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-title" content="Minh Khoa" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <script>if(location.protocol==='file:')location.replace('https://minh-khoa-quan-ly.monhpb1999.workers.dev/');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extra.css" />
+  <link rel="stylesheet" href="cloud.css" />
+  <link rel="stylesheet" href="payment.css" />
+  <link rel="stylesheet" href="invoice.css" />
+  <link rel="stylesheet" href="customers.css" />
+  <link rel="stylesheet" href="report.css" />
+  <link rel="stylesheet" href="draft-tabs.css" />
+  <link rel="stylesheet" href="document-updates.css" />
+  <link rel="stylesheet" href="purchase-workspace.css" />
+  <link rel="stylesheet" href="number-inputs.css" />
+  <link rel="stylesheet" href="redesign.css" />
+  <link rel="stylesheet" href="compact.css" />
+  <link rel="stylesheet" href="home-shell.css" />
+  <link rel="stylesheet" href="legacy-import.css" />
+  <link rel="stylesheet" href="ui-polish.css" />
+</head>
+<body class="cloud-loading">
+  <div class="cloud-login"><section class="cloud-login-card"><span class="cloud-logo">MK</span><h1>Đăng nhập Minh Khoa</h1><p>Quản lý bán hàng · Kho · Công nợ · Sổ quỹ</p><label>Tên đăng nhập<input autocomplete="username" placeholder="Ví dụ: admin" disabled></label><label>Mật khẩu<input type="password" autocomplete="current-password" disabled></label><p id="boot-message" role="status">Đang kết nối hệ thống…</p><button class="btn primary" disabled>Đăng nhập</button><a class="btn outline" href="">Tải lại trang</a><noscript>Bạn cần bật JavaScript để đăng nhập.</noscript></section></div>
+  <header class="topbar">
+    <button type="button" id="sidebar-toggle" aria-label="Mở menu điều hướng" aria-controls="sidebar-panel" aria-expanded="false">☰</button>
+    <details id="brand-menu"><summary class="brand"><span class="brand-mark">MK</span><span>Minh Khoa ▾</span><i id="brand-sync" aria-label="Trạng thái đồng bộ"></i></summary></details>
+    <div class="shop-pill"><span class="status-dot"></span> Kho Minh Khoa</div>
+  </header>
+
+  <div class="nav-shell" id="nav-shell">
+    <button class="nav-edge" id="nav-edge" type="button" aria-label="Mở menu điều hướng"></button>
+    <aside class="sidebar-panel" id="sidebar-panel" aria-label="Menu Minh Khoa">
+      <div class="sidebar-brand"><span class="sidebar-brand-name">Minh Khoa</span><small>Bán hàng &amp; Kho hàng</small></div>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-item" data-nav="reports"><span aria-hidden="true">▤</span>Tổng quan</button>
+        <button class="nav-item" data-nav="home"><span aria-hidden="true">⌂</span>Trang chủ</button>
+        <button class="nav-item" data-nav="sales"><span aria-hidden="true">▣</span>Bán hàng</button>
+        <button class="nav-item" data-nav="purchase"><span aria-hidden="true">⇣</span>Nhập hàng</button>
+        <button class="nav-item" data-nav="products"><span aria-hidden="true">◇</span>Hàng hoá</button>
+        <button class="nav-item" data-nav="customers"><span aria-hidden="true">♙</span>Khách hàng</button>
+        <button class="nav-item" data-nav="suppliers"><span aria-hidden="true">⇄</span>Nhà cung cấp</button>
+        <button class="nav-item" data-nav="cashbook"><span aria-hidden="true">₫</span>Sổ quỹ</button>
+        <button class="nav-item" data-nav="documents"><span aria-hidden="true">▧</span>Chứng từ</button>
+        <button class="nav-item admin-only" data-nav="accounting"><span aria-hidden="true">∑</span>Hạch toán KD</button>
+        <button class="nav-item admin-only" data-nav="activity"><span aria-hidden="true">☰</span>Nhật ký</button>
+      </nav>
+      <p class="sidebar-hint">Di chuột sát mép trái để mở lại menu.</p>
+    </aside>
+  </div>
+
+  <main id="app" class="app-shell"></main>
+
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="product-title">
+    <div class="modal-card product-picker">
+      <div class="modal-head">
+        <div><p class="eyebrow">Danh mục mã hàng</p><h2 id="product-title">Lọc mã hàng</h2></div>
+        <button class="icon-btn" data-close-modal aria-label="Đóng">×</button>
+      </div>
+      <div class="picker-layout">
+        <section>
+          <label class="searchbox"><span>⌕</span><input id="product-search" placeholder="Tìm mã hoặc tên hàng…" /></label>
+          <div id="product-list" class="product-list"></div>
+        </section>
+        <aside id="product-history" class="history-panel"></aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="sales-stockcard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sales-stockcard-title">
+    <div class="modal-card sales-stockcard-card">
+      <div class="modal-head"><div><p class="eyebrow">Tra cứu từ màn hình bán hàng</p><h2 id="sales-stockcard-title">Thẻ kho</h2></div><button class="icon-btn" data-close-sales-stockcard aria-label="Đóng thẻ kho">×</button></div>
+      <div id="sales-stockcard-body" class="sales-stockcard-body"></div>
+    </div>
+  </div>
+
+  <div id="print-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="print-title">
+    <div class="modal-card print-card">
+      <div class="modal-head no-print">
+        <div><p class="eyebrow">Lệnh in đã tạo</p><h2 id="print-title">Phiếu bán hàng A5</h2></div>
+        <button class="icon-btn" data-close-modal aria-label="Đóng">×</button>
+      </div>
+      <div class="template-switch no-print">
+        <label class="print-choice">Mẫu hóa đơn <select id="print-kind"><option value="giay">Giấy</option><option value="nep">Nẹp</option></select></label>
+        <label class="print-choice print-copies">Số liên <select id="print-copies"><option value="1">1 liên</option><option value="2" selected>2 liên</option></select></label>
+        <button data-print-template="priced" class="active">Có giá</button>
+        <button data-print-template="delivery">Không hiện giá</button>
+      </div>
+      <div id="print-sheet" class="a5-sheet"></div>
+      <div class="print-actions no-print"><div class="modal-actions"><button class="btn secondary" data-close-modal>Đóng</button><button class="btn primary" id="print-now">In A5</button></div><div class="modal-actions"><button class="btn primary" id="share-zalo" disabled>Đang tạo ảnh…</button></div><p class="print-hint">Bấm "Ảnh hoá đơn" để lưu ảnh, sao chép ảnh hoặc gửi qua Zalo.</p></div>
+    </div>
+  </div>
+
+  <div id="document-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="document-title">
+    <div class="modal-card document-card">
+      <div class="modal-head"><div><p class="eyebrow" id="document-kicker">Chứng từ kho</p><h2 id="document-title">Tạo chứng từ</h2></div><button class="icon-btn" data-close-modal aria-label="Đóng">×</button></div>
+      <form id="document-form" class="document-form"></form>
+    </div>
+  </div>
+
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-card detail-card"><div class="modal-head"><h2 id="detail-title">Chi tiết chứng từ</h2><button class="icon-btn" data-close-modal aria-label="Đóng">×</button></div><div id="detail-body" class="detail-body"></div></div>
+  </div>
+
+  <div id="cash-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cash-modal-title">
+    <div class="modal-card document-card"><div class="modal-head"><h2 id="cash-modal-title">Phiếu quỹ</h2><button class="icon-btn" data-close-cash aria-label="Đóng">×</button></div><form id="cash-form" class="document-form"></form></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script async src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.purchase-line{display:grid;grid-template-columns:24px minmax(200px,1fr) 100px 130px 120px 32px;gap:12px;align-items:center;padding:16px;background:white;border:1px solid var(--line);border-radius:12px}.purchase-line label,.purchase-meta{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}.purchase-line input,.purchase-line select,.purchase-meta input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}.purchase-line small{display:block;color:var(--blue);margin-top:6px}.purchase-meta{margin-bottom:16px}.purchase-screen .toolbar{flex-wrap:wrap}#purchase-error{color:var(--red)}.product-filter{display:flex;gap:8px;margin-bottom:16px}.product-filter input{padding:10px;border:1px solid var(--line);border-radius:9px;min-width:280px}.purchase-line .search-combo{min-width:0}.purchase-line .search-combo-input{width:100%}@media(max-width:1150px){.purchase-line{grid-template-columns:20px minmax(160px,1fr) 85px 100px}.purchase-line [data-purchase-total]{grid-column:2}.purchase-screen{grid-template-columns:minmax(0,1fr) 300px}}@media(max-width:900px){.purchase-screen{grid-template-columns:1fr}.purchase-screen .checkout{max-height:none}.purchase-line{grid-template-columns:20px 1fr 90px}.purchase-line>label{grid-row:2}.purchase-line>label:first-of-type{grid-column:2}.purchase-line [data-purchase-total]{grid-column:2;grid-row:3}.product-filter{flex-wrap:wrap}}
+/* Bảng nhập hàng đủ cột (như mẫu phiếu nhập cũ) */
+.purchase-table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:12px}
+.purchase-table{width:100%;min-width:860px;border-collapse:collapse}.purchase-table td:last-child{width:34px;padding:2px}
+.purchase-table th{font-size:12px;white-space:nowrap;padding:8px 6px}
+.purchase-table td{padding:6px;vertical-align:middle}
+.purchase-table td:first-child{width:34px;text-align:center;color:var(--muted)}
+.purchase-table .pt-code{min-width:150px}.purchase-table .pt-code .search-combo,.purchase-table .pt-code .search-combo-input{width:100%;min-width:0}
+.purchase-table .pt-name{min-width:120px}.purchase-table .pt-name small{display:block;color:var(--blue);font-size:11px;margin-top:2px}
+.purchase-table input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}
+.purchase-table input.money{text-align:right;min-width:80px}
+.purchase-table td:nth-child(5) input{min-width:110px}
+.purchase-screen .checkout .summary-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+div.purchase-meta strong{color:var(--ink);font-size:14px}
+.purchase-screen .confirm-area{display:flex;gap:8px}.purchase-screen .confirm-area .btn{flex:1}
+.pn-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0}.pn-info dt{font-size:11px;color:var(--muted)}.pn-info dd{margin:0;font-weight:600}
+.pn-lines{overflow-x:auto;margin:8px 0}.pn-lines table{width:100%;font-size:11.5px}.pn-lines th,.pn-lines td{padding:5px 4px!important;white-space:nowrap}.pn-lines th{font-size:10px}.pn-lines td small{display:block;color:var(--muted);font-size:10px}.pn-lines td:nth-child(2),.pn-lines td:nth-child(4){white-space:normal;min-width:70px}
+.document-view .doc-lines td,.document-view .doc-lines th{white-space:nowrap}
+/* Điện thoại: mỗi dòng hàng là một thẻ, ô nào cũng có nhãn */
+@media(max-width:700px){
+  .purchase-table-wrap{overflow:visible;background:none;border:0}
+  .purchase-table{min-width:0}.purchase-table thead{display:none}
+  .purchase-table,.purchase-table tbody{display:block}
+  .purchase-table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:white;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative}
+  .purchase-table td{display:block;padding:0!important;border:0!important;width:auto!important;text-align:left!important}
+  .purchase-table td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .purchase-table td:first-child{grid-column:1/-1;text-align:left;font-weight:700;color:var(--ink)}
+  .purchase-table td:first-child::before{display:inline;content:'Dòng ';font-size:12px}
+  .purchase-table .pt-code,.purchase-table .pt-name,.purchase-table td:nth-child(5){grid-column:1/-1}
+  .purchase-table td:nth-child(9){grid-column:1/-1;font-size:16px}
+  .purchase-table td:last-child{position:absolute;top:6px;right:8px}.purchase-table td:last-child::before{display:none}
+}

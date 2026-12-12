@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+  Cache-Control: no-cache
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.sheetjs.com https://cdn.jsdelivr.net 'sha256-mMj7OqwYDbHz+w8u/OMmOZPevQxPPt098wh5iZai8cM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://yumopoqiypthuiydeufi.supabase.co https://dfgwvtzhugpyjxtmfqji.supabase.co wss://yumopoqiypthuiydeufi.supabase.co wss://dfgwvtzhugpyjxtmfqji.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000

@@ -1,0 +1,573 @@
+/* Layout fixes from the November UI review. Loaded last so it wins over older sheets. */
+.customer-table td:last-child .btn,.customer-table td:last-child{white-space:nowrap}
+.shop-pill{max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+  /* Touch screens have no hover edge; the ☰ button opens the menu. */
+  .nav-edge{display:none}
+}
+@media(max-width:650px){
+  .page-head{flex-direction:column;align-items:stretch;gap:10px}
+  .page-head h1{font-size:26px}
+  .page-head .page-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+  .page-head .page-actions .btn{flex:1 1 auto}
+  /* Keep the decisive columns on screen; the rest stay in the record or popup. */
+  #product-register th:nth-child(1),#product-register td:nth-child(1),
+  #product-register th:nth-child(4),#product-register td:nth-child(4){display:none}
+  #customer-table th:nth-child(1),#customer-table td:nth-child(1),
+  #customer-table th:nth-child(4),#customer-table td:nth-child(4),
+  #customer-table th:nth-child(5),#customer-table td:nth-child(5),
+  #customer-table th:nth-child(6),#customer-table td:nth-child(6),
+  #customer-table th:nth-child(8),#customer-table td:nth-child(8),
+  #customer-table th:nth-child(9),#customer-table td:nth-child(9){display:none}
+  /* Sale lines: product + actions on top, quantity / price / amount below. */
+  .customer-table{min-width:0;width:100%}
+  .customer-table th{white-space:normal}
+  .customer-table th,.customer-table td{padding:8px 6px!important}
+  .customer-table td:nth-child(2),.customer-table td:nth-child(4){min-width:0}
+  .compact-sale-head{display:none}
+  .compact-sale-main{grid-template-columns:1fr 1fr auto;grid-template-areas:"prod prod act" "qty price total";height:auto;row-gap:6px;padding:8px 10px}
+  .compact-sale-main>.compact-product{grid-area:prod}
+  .compact-sale-main>[data-main-qty]{grid-area:qty}
+  .compact-sale-main>[data-group-price]{grid-area:price}
+  .compact-sale-main>strong{grid-area:total;align-self:center}
+  .compact-sale-main>.compact-actions{grid-area:act}
+  .compact-allocations .allocation-row{flex-wrap:wrap}
+  .compact-sales .toolbar{flex-wrap:wrap}
+  .compact-sales .sales-search{flex:1 1 100%}
+}
+
+/* --- Second review --- */
+/* Customers: fit the screen instead of forcing 1260px (the edit button was cut off). */
+.customer-table{min-width:0;width:100%}
+.customer-table td:nth-child(3){min-width:150px}
+.customer-table th{white-space:normal;vertical-align:bottom}
+.customer-table td.money{white-space:nowrap}
+/* Warehouse actions use the same button size as other pages. */
+.modern-page .page-head .page-actions .btn.mini{padding:10px 16px;font-size:14px;min-height:40px}
+/* The fund tabs already pick the account; the duplicate dropdown is kept for logic but hidden. */
+.page:has(.cash-tabs) #cash-account{display:none}
+.home-hint-touch{display:none}
+@media(max-width:900px){.home-hint-desktop{display:none}.home-hint-touch{display:inline}}
+@media(max-width:650px){
+  /* Cột của bảng hàng hoá / thẻ kho ẩn bớt theo bề rộng màn hình: mobile-tables.js (bấm dòng xem đủ). */
+  #red-export-table,.cash-voucher-table,.cash-daily-table,#product-register{min-width:0!important;width:100%}
+  #red-export-table th,#red-export-table td{padding:8px 6px!important}
+  #red-export-table .btn{white-space:nowrap}
+  /* Cashbook tables: keep date, number, reason, amount. */
+  .cash-voucher-table th:nth-child(3),.cash-voucher-table td:nth-child(3),
+  .cash-voucher-table th:nth-child(5),.cash-voucher-table td:nth-child(5){display:none}
+  .cash-daily-table th:nth-child(2),.cash-daily-table td:nth-child(2),
+  .cash-daily-table th:nth-child(3),.cash-daily-table td:nth-child(3){display:none}
+  .cash-voucher-table th,.cash-voucher-table td,.cash-daily-table th,.cash-daily-table td{padding:8px 6px!important}
+  /* Home: compact two-column launcher. */
+  .home-hero{padding:18px 20px!important}
+  .home-hero h1{font-size:26px}
+  .home-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .home-card{padding:14px!important;min-height:0!important}
+  .home-card small{display:none}
+  .home-quick{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .home-quick article{padding:10px!important}
+}
+
+/* Merged goods page and migration helpers */
+.row-actions{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.row-actions small{color:#687386}
+.untracked-code{padding-left:8px}
+.opening-balance-list{display:grid;gap:10px;margin:10px 0}
+.opening-balance-list fieldset{border:1px solid #dce4ee;border-radius:9px;padding:10px 14px}
+.opening-balance-list legend{font-weight:700;padding:0 6px}
+.modern-page .page-head .page-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+@media(min-width:651px){.modern-page .page-head>div:first-child{flex:0 1 auto;min-width:220px}}
+[data-template]{border-style:dashed}
+
+@media(max-width:900px){.sidebar-hint{display:none}}
+
+/* Consolidated cashbook */
+.cash-all-dialog{width:min(1100px,96vw)}
+.cash-all-note{background:#edf6ff;border-radius:8px;padding:9px 13px;font-size:13px;margin:0 0 6px}
+.cash-all-dialog h3{margin:16px 0 6px;font-size:16px}
+.cash-all-dialog h3 small{display:inline!important;font-weight:400}
+.cash-all-total td{background:#eef5ff}
+.cash-all-tabs{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.cash-all-tabs .btn.active{background:#0877e8!important;color:#fff!important;border-color:#0877e8!important}
+#cash-all-summary .pallet-row small{display:block;color:#687386;font-size:11px}
+.cash-voucher-table td small{display:block;color:#687386}
+@media(max-width:650px){.cash-all-dialog .overview-cards{grid-template-columns:1fr 1fr}#cash-all-summary th:nth-child(2),#cash-all-summary td:nth-child(2),#cash-all-summary th:nth-child(3),#cash-all-summary td:nth-child(3){display:none}#cash-all-vouchers th:nth-child(5),#cash-all-vouchers td:nth-child(5){display:none}#cash-all-summary,#cash-all-vouchers{min-width:0!important}.cash-all-dialog .data-table{font-size:12px}.cash-all-dialog .data-table th,.cash-all-dialog .data-table td{padding:7px 4px!important}.cash-all-dialog .data-table th{white-space:normal}}
+
+/* Discontinued products + bank account management */
+.check-line,#document-form label.check-line{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:1px solid #dce4ee;border-radius:9px;background:#f8fafc}
+.check-line input{margin-top:3px;width:18px;height:18px}
+.check-line small{display:block;color:#687386;font-weight:400;margin-top:2px}
+.stop-badge{background:#fff1e6!important;color:#ae5212!important;font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.discontinued-row td{color:#8a94a6}
+.account-table td{vertical-align:middle}
+.account-closed td{color:#8a94a6}
+.account-help{font-size:13px;color:#59667b}
+.btn.danger{color:#c4314b;border-color:#efb7c1}
+
+/* Old invoice import + history */
+.hist-dialog{width:min(1180px,97vw)}
+.hist-sub{font-size:13px;color:#59667b;margin:2px 0 8px}
+.hist-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.hist-invoice{border:1px solid #dce4ee;border-radius:10px;margin:8px 0;overflow:hidden}
+.hist-invoice>header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f4f8fd;padding:8px 12px;font-size:13px}
+.hist-invoice>header b{font-size:14px}.hist-customer{font-weight:600;color:#172033}.hist-total{margin-left:auto}
+.hist-note{background:#fffbea;color:#6b5200;padding:7px 12px;font-size:13px}
+.hist-invoice .data-table{min-width:0!important}.hist-invoice td,.hist-invoice th{padding:6px 10px!important}
+.ver-chip{background:#fff1e6!important;color:#ae5212!important}.split-chip{background:#eef0ff!important;color:#4a4fc4!important}
+.line-note{background:#e7f2ff!important;color:#0877e8!important}.inv-note{background:#fff8d6!important;color:#7a5b00!important}
+.new-chip{background:#e6f6ee!important;color:#0b7a53!important}
+.import-cards{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.import-warn{background:#fff6e0;border-left:4px solid #f0c46b;padding:8px 12px;border-radius:6px;font-size:13px}
+.import-dialog h3{margin:16px 0 6px;font-size:16px}.import-dialog h3 small{font-weight:400;color:#687386}
+.import-review{max-height:340px}
+.import-new td{background:#f6fcf8}
+.import-report{display:flex;flex-direction:column;gap:4px;background:#edf6ff;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:6px}
+.import-report button{align-self:flex-start;margin-top:4px}
+.hist-more{margin:8px 0}
+.hist-browser{max-height:62vh}
+.hist-product-table{min-width:0!important}
+.hist-note-inline{display:none}
+@media(max-width:650px){.import-cards{grid-template-columns:1fr 1fr!important}.hist-invoice>header{font-size:12px}.hist-total{margin-left:0}
+ .hist-invoice table{font-size:12px}.hist-invoice th,.hist-invoice td{padding:5px 4px!important}
+ .hist-invoice th:nth-child(5),.hist-invoice td:nth-child(5){display:none}.hist-note-inline{display:inline-block}
+ .hist-product-table{font-size:12px}.hist-product-table th:nth-child(3),.hist-product-table td:nth-child(3){max-width:90px}}
+
+/* Sale line description / note, overselling warnings */
+.line-note-mini{font-style:normal;background:#e7f2ff;color:#0877e8;border-radius:999px;padding:0 6px;font-size:11px;margin-left:4px}
+.stock-warn-mini{font-style:normal;background:#fff1e6;color:#ae5212;border-radius:999px;padding:0 6px;font-size:11px;margin-left:4px}
+.line-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+.line-meta label{display:grid;gap:3px;font-size:12px;font-weight:600;color:#526078}
+.line-meta small{font-weight:400}
+.line-meta input{border:1px solid #cfdef0;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;font-weight:400;color:#172033;background:#fff}
+.compact-sale-head,.compact-sale-main{grid-template-columns:minmax(160px,1fr) 85px 130px 135px 130px}
+.invoice-note-field{display:grid;gap:4px;font-size:12px;font-weight:600;color:#526078;margin:6px 0}
+.invoice-note-field textarea{border:1px solid #cfdef0;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;font-weight:400;resize:vertical;min-height:38px}
+.pallet-choice.no-pallet{border-style:dashed}
+.inv-line-note{font-size:.9em}
+@media(max-width:1200px){.compact-sale-head,.compact-sale-main{grid-template-columns:minmax(130px,1fr) 65px 105px 110px 120px}}
+@media(max-width:650px){.line-meta{grid-template-columns:1fr}}
+@media(max-width:650px){.compact-sale-main{grid-template-columns:1fr 1fr auto}}
+.sale-edit-line .sale-edit-wide{grid-column:1 / 3}.sale-edit-line .sale-edit-wide+.sale-edit-wide{grid-column:3 / -1}
+@media(max-width:650px){.sale-edit-line .sale-edit-wide,.sale-edit-line .sale-edit-wide+.sale-edit-wide{grid-column:1 / -1}}
+
+/* Product merge */
+.merge-dialog{width:min(860px,96vw)}
+.merge-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.merge-pick label{display:grid;gap:4px;font-weight:600;font-size:13px}
+.merge-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.merge-card{border:1px solid #dce4ee;border-radius:10px;padding:10px 12px;display:grid;gap:3px;font-size:13px}.merge-card>b{font-size:16px;color:#0877e8}
+.merge-card.empty{color:#8a94a6;place-items:center;min-height:90px;border-style:dashed}
+.merge-card>div{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.merge-card small{color:#687386}
+.merge-target{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 10px}.merge-target label{display:flex;gap:6px;align-items:center}
+.merge-result{background:#edf6ff;border-radius:8px;padding:10px 14px;font-size:14px}
+.merge-dialog h3{margin:12px 0 4px;font-size:15px}
+@media(max-width:650px){.merge-pick,.merge-cards{grid-template-columns:1fr}}
+
+.post-mode{display:grid;gap:8px}.post-mode>label{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce4ee;border-radius:9px;padding:10px 12px}
+.post-mode small{display:block;color:#687386;font-size:12px;margin-top:2px}.post-mode em{display:block;font-style:normal;color:#0b7a53;font-weight:600;font-size:13px;margin-top:4px}
+.post-mode input[type=date]{border:1px solid #cfdef0;border-radius:6px;padding:3px 6px;font:inherit}
+
+/* Period close ("Chốt sổ") and closed book ("Sổ đã chốt") */
+.commerce-dialog.period-dialog{width:min(1080px,96vw)}
+.period-intro{margin:0 0 12px;color:var(--muted,#5b6472);line-height:1.5}
+.period-form,.closed-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.period-form label,.closed-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.closed-filters select,.closed-filters input{min-height:36px}
+.period-table td,.period-table th{white-space:nowrap}
+.period-table td:last-child{white-space:normal}
+.period-notes td{padding-top:0;border-top:0}
+.period-error{color:#b42318;font-size:13px}
+.period-warn{color:#9a6700;font-size:13px}
+.period-progress p{margin:6px 0}
+.period-dialog h3{margin:18px 0 8px}
+.period-dialog .muted{color:var(--muted,#5b6472)}
+.closed-book .table-scroll{max-height:60vh;overflow:auto}
+.btn.small{padding:4px 10px;font-size:12px;min-height:0}
+.period-form .btn:disabled{opacity:.45;cursor:not-allowed}
+.closed-note{color:#1b6b3a;font-weight:600}
+@media (max-width:640px){
+  .period-dialog .data-table{display:block;overflow-x:auto}
+  .closed-filters>*{flex:1 1 140px}
+  .closed-book .data-table th:nth-child(4),.closed-book .data-table td:nth-child(4){display:none}
+}
+.hist-find{display:inline-flex;gap:6px;margin-left:auto;align-items:center}
+.hist-find input{min-width:220px}
+@media (max-width:640px){.hist-find{margin-left:0;width:100%}.hist-find input{flex:1;min-width:0}}
+
+/* Sortable / filterable / paged tables (table-tools.js) */
+tr[hidden]{display:none!important}
+.data-table th.tt-th{cursor:pointer;user-select:none;white-space:nowrap}
+.data-table th.tt-th:hover{background:rgba(37,99,235,.08)}
+.data-table th.money{text-align:right}
+.tt-arrow{color:#1d4ed8;font-size:11px}
+.tt-filter{border:0;background:transparent;color:#94a3b8;cursor:pointer;font-size:11px;padding:0 0 0 4px;line-height:1}
+.tt-filter:hover,th.tt-filtered .tt-filter{color:#1d4ed8}
+th.tt-sorted,th.tt-filtered{color:#1d4ed8}
+.tt-pop{position:absolute;z-index:400;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:200px;font-size:14px}
+.tt-pop label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.tt-pop input[type=search]{min-height:34px}
+.tt-pop-actions{display:flex;gap:6px;justify-content:flex-end}
+.tt-pager{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 4px;font-size:14px;color:#475569}
+.tt-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tt-nav input{width:64px;min-height:30px;text-align:center}
+
+/* Clearer grid lines in every list: row lines, column lines, stronger header rule */
+.data-table th,.data-table td{border-bottom:1px solid #c3d1e2}
+.data-table th+th,.data-table td+td{border-left:1px solid #d5dfeb}
+.data-table thead th{border-bottom:2px solid #8ea6c4}
+.data-table tbody tr:hover>td{background-color:#e9f2ff}
+.data-table tbody tr.product-total-row>td{border-top:1px solid #b3c4d9}
+.data-card>.data-table,.data-card .table-scroll>.data-table{border:1px solid #c3d1e2}
+.btn.danger-btn{color:#b42318;border-color:#f1b5b0}
+.btn.danger-btn:hover{background:#fef3f2}
+/* Document detail header: number · date time · customer on one line */
+.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.doc-head h2{margin:0}
+.doc-time{color:#475569;font-weight:600;white-space:nowrap}
+.doc-head .doc-customer{font-size:16px;font-weight:700;text-align:left}
+.doc-party{font-weight:600}
+.return-import .post-from{display:flex;gap:8px;align-items:center;margin:8px 0 12px;font-weight:600}
+.return-import .muted{color:#5b6472;font-size:13px;line-height:1.6}
+
+/* 17/11: debt popup + customer period filter */
+.th-sort{background:none;border:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;padding:0}
+.th-sort:hover{text-decoration:underline}
+.inline-field{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.inline-field input,.inline-field select{min-height:34px}
+.customer-period{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:8px 10px;border:1px solid var(--line,#d6dce5);border-radius:8px;background:var(--surface,#fff)}
+.debt-table tr.debt-opening td{font-weight:600;background:rgba(0,0,0,.03)}
+.return-edit input[data-qty]{width:90px;text-align:right}
+.role-chip{font-weight:500;font-size:11px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.2);margin-left:4px}
+.cloud-users.accounts{max-width:1100px;width:96vw}
+.account-actions{white-space:nowrap;display:flex;gap:4px}
+.account-edit{border:1px solid var(--line,#d6dce5);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--surface,#fff)}
+.account-edit .full-row{grid-column:1/-1;display:flex;gap:6px;align-items:center}
+tr.muted-row td{opacity:.55}
+#user-error.ok{color:#15803d}
+/* Nhật ký */
+.activity-layout{display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:start}
+.activity-filters{display:flex;flex-direction:column;gap:10px;background:var(--surface,#fff);border:1px solid var(--line,#d6dce5);border-radius:10px;padding:12px;position:sticky;top:8px}
+.activity-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.activity-filters input,.activity-filters select{min-height:34px;font-weight:400}
+.activity-quick{display:flex;gap:4px;flex-wrap:wrap}
+.activity-table tr.has-detail{cursor:pointer}
+.activity-table tr.act-row.open td{background:rgba(37,99,235,.06)}
+.activity-table tr.act-detail pre{margin:0;white-space:pre-wrap;font:13px/1.5 inherit;font-family:inherit;padding:6px 4px 10px 22px}
+.act-caret{color:#64748b}
+.act-badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#e2e8f0}
+.act-add{background:#dcfce7;color:#166534}.act-del{background:#fee2e2;color:#991b1b}.act-upd{background:#fef9c3;color:#854d0e}.act-ok{background:#dbeafe;color:#1e40af}
+@media (max-width:800px){.activity-layout{grid-template-columns:1fr}.activity-filters{position:static}}
+
+/* 17/11: ô sửa đơn bán — mỗi dòng hàng là một khối rõ ràng */
+.sale-edit-line{display:block;border:1px solid var(--line,#d6dce5);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#fff}
+.sale-line-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.sale-line-title{font-weight:700;color:#0f172a}
+.sale-line-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.sale-line-grid>*{min-width:0}
+.sale-f-product,.sale-f-pallet{grid-column:span 2}
+.sale-f-amount{grid-column:span 2}
+.sale-line-remove{min-height:30px;padding:4px 10px;font-size:13px;color:#b91c1c;border-color:#fca5a5}
+.sale-line-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sale-line-grid label,.sale-line-text label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font-size:13px;font-weight:600;color:#475569}
+.sale-line-grid select,.sale-line-grid input,.sale-line-text input{width:100%;min-width:0;min-height:38px}
+.sale-line-grid input[data-sale-qty],.sale-line-grid input[data-sale-price]{text-align:right}
+.sale-f-amount{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#475569}
+.sale-f-amount strong{min-height:38px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;border-radius:8px;background:#f1f5f9;color:#0f172a;font-size:15px}
+.sale-line-text{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sale-line-text label small{font-weight:400;color:#64748b}
+.sale-edit-payment{margin-top:14px;border-top:1px solid var(--line,#e2e8f0);padding-top:14px}
+@media (max-width:900px){.sale-line-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sale-f-product,.sale-f-pallet,.sale-f-amount{grid-column:span 2}.sale-line-text{grid-template-columns:1fr}}
+@media (max-width:560px){.sale-line-grid{grid-template-columns:1fr}.sale-f-product,.sale-f-pallet,.sale-f-amount{grid-column:auto}}
+/* chi tiết chứng từ (popup công nợ) */
+.document-view .doc-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 16px;margin:0 0 14px}
+.document-view .doc-info div{display:flex;flex-direction:column;gap:2px;border-bottom:1px dotted #cbd5e1;padding-bottom:6px}
+.document-view .doc-info dt{font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.document-view .doc-info dd{margin:0;font-weight:600;color:#0f172a;word-break:break-word}
+.document-view .doc-lines small{display:block}
+.document-view .doc-closed{background:#fef9c3;border-radius:8px;padding:8px 10px;font-weight:600}
+
+/* Dòng tổng ngay trên tiêu đề bảng: thẳng cột, tính theo các dòng đang hiện */
+.tt-sum th{background:#eaf3ff;color:#0b3d91;font-weight:700;text-align:right;white-space:nowrap;border-bottom:0;padding-top:8px;padding-bottom:8px}
+.tt-sum th.tt-sum-label{text-align:left;font-weight:600;color:#475569;font-size:12px}
+.tt-sum th:first-child{border-top-left-radius:8px}
+.tt-sum th:last-child{border-top-right-radius:8px}
+.product-total-strip{display:none}
+
+/* Trang Khách hàng gộp: cột gọn */
+#customer-table th,#customer-table td{padding-left:8px;padding-right:8px;white-space:nowrap}
+#customer-table td.c-name{white-space:normal;min-width:150px}
+#customer-table .c-stt{width:40px;text-align:center;padding-left:4px;padding-right:4px}
+#customer-table .c-code{width:68px;padding-left:6px;padding-right:6px}
+#customer-table .c-date{width:110px}
+#customer-table td.c-stt,#customer-table td.c-code{text-align:left}
+#customer-table{width:auto;min-width:0}
+.tt-sum th.tt-sum-label{white-space:normal;line-height:1.2}.tt-sum th.tt-sum-label small{display:block;font-weight:400;font-size:11px;color:#475569}
+#customer-table td:nth-child(2),#customer-table th:nth-child(2){min-width:0}
+/* Sổ quỹ: tab "Tất cả kho" / "Lập / sửa phiếu"; bảng công nợ theo kho trong popup */
+.cash-mode-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.debt-space-table{margin:8px 0 12px}
+.debt-space-table td:first-child{font-weight:600}
+#supplier-table th,#supplier-table td{padding-left:8px;padding-right:8px;white-space:nowrap}
+#supplier-table .c-stt{width:40px;text-align:center}
+#supplier-table td.c-name{white-space:normal;min-width:150px}
+#supplier-table{width:auto;min-width:0}
+#supplier-table td:nth-child(2),#supplier-table th:nth-child(2){min-width:0}
+/* Vừa là khách vừa là nhà cung cấp */
+.dual-chip{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e;white-space:nowrap;vertical-align:middle}
+.dual-note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 12px;margin:6px 0 10px}
+/* Điện thoại: tên hàng dưới mã, nhãn ô số lượng / đơn giá, bảng chọn hàng gọn trong màn hình */
+.m-only,.cs-lbl{display:none}
+.filter-product-main{column-gap:8px}.last-sale{column-gap:8px}
+@media(max-width:650px){
+  .m-only{display:block}
+  #red-export-table .m-name{font-size:11px;color:#59667b;margin-top:3px;max-width:160px;white-space:normal;font-weight:500}
+  .compact-product span{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#59667b}
+  .compact-sale-main{grid-template-areas:"prod prod act" "lq lp lt" "qty price total"!important;row-gap:2px!important}
+  .compact-sale-main>.cs-lbl{display:block;font-size:10.5px;color:#59667b;text-align:right;padding-right:6px;line-height:1.2}
+  .compact-sale-main>.cs-lbl.q{grid-area:lq}.compact-sale-main>.cs-lbl.p{grid-area:lp}.compact-sale-main>.cs-lbl.t{grid-area:lt;padding-right:0}
+  #product-modal .modal-card{width:100%!important;max-width:100%!important;box-sizing:border-box;margin:0 auto}
+  #product-modal .picker-layout,#product-modal .picker-layout>*,#product-modal .product-list{min-width:0;max-width:100%}
+  .filter-product-main{display:flex!important;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  .last-sale{display:flex!important;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+}
+
+/* Bán hàng: khung Thông tin đơn bán rộng hơn 20%; nút xác nhận ngay dưới Khách cần trả; Khách thanh toán thu gọn. */
+.sales-screen{grid-template-columns:minmax(0,1fr) 444px}
+@media(max-width:1200px){.sales-screen{grid-template-columns:minmax(0,1fr) 384px}}
+@media(max-width:900px){.sales-screen{grid-template-columns:1fr}}
+.checkout .sale-payment .confirm-area{margin:6px 0 4px;padding-top:0}
+.checkout .sale-payment .confirm-area .btn{width:100%;font-size:17px;padding:14px}
+.sale-pay-box{margin-top:8px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+.sale-pay-box>summary{margin:0 -12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:700;color:#364458;list-style:none}
+.sale-pay-box>summary::-webkit-details-marker{display:none}
+.sale-pay-box>summary::before{content:'▸';color:var(--blue);margin-right:2px}
+.sale-pay-box[open]>summary::before{content:'▾'}
+.sale-pay-box>summary span{margin-right:auto}
+.sale-pay-box>summary b{color:var(--blue);font-weight:750}
+.sale-pay-box[open]>summary{border-bottom:1px solid var(--line)}
+.sale-pay-box>small{display:block;padding-bottom:10px}
+.autosave-area{margin-top:auto;padding-top:12px}
+.print-copies{margin-right:0}
+.invoice-a5 .inv-note{background:none!important;color:#000!important}
+
+/* Kiểm kê theo file KiotViet (stock-count.js) */
+.kk-dialog{width:min(1100px,96vw)!important}
+.kk-step p{margin:0 0 10px}
+.kk-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.kk-row label{display:grid;gap:4px;font-weight:600;font-size:13px}
+.kk-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 14px}
+.kk-sum div{background:#f3f7fc;border-radius:10px;padding:10px;display:grid;gap:2px;min-width:0}
+.kk-sum span{font-size:12px;color:var(--muted)}.kk-sum b{font-size:17px;overflow-wrap:anywhere}.kk-sum small{color:var(--muted);overflow-wrap:anywhere}
+.kk-table{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.kk-table th{position:sticky;top:0;background:#f6f8fa}
+.stock-zero-toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:6px 0}
+.zero-toggle-row td{padding:4px 15px!important;background:#fafcff}
+.zero-lot-btn{align-self:center;justify-self:start}
+
+.sc-quick{margin:0 0 10px}
+.commerce-dialog.sales-detail-dialog{width:min(1500px,calc(100vw - 24px))}
+.sd-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.sd-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.sd-filters .sd-customer{flex:1 1 240px}
+.sd-table{max-height:62vh;overflow:auto}
+.sd-table td{white-space:nowrap}
+.sd-table tr.sd-return td{color:#b42318}
+.doc-creator{font-size:13px;color:#526078;margin-left:10px}
+.tt-pop-list{width:280px}
+.tt-pop-list .tt-vals{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:2px;border:1px solid #e2e8f0;border-radius:6px;padding:6px}
+.tt-pop-list .tt-vals label{font-weight:400;font-size:13px;white-space:nowrap}
+.tt-pop-list .tt-vals small{color:#94a3b8;margin-left:auto}
+.tt-pop-list .tt-all{font-size:13px}
+.commerce-overlay.sd-full{padding:0}
+.commerce-overlay.sd-full .commerce-dialog.sales-detail-dialog{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+.commerce-overlay.sd-full .sd-table{max-height:calc(100dvh - 230px)}
+/* 30/11: Sửa hoá đơn — cửa sổ rộng 1,5 lần, mỗi dòng hàng gọn một hàng, viền đậm tách dòng */
+#document-modal .document-card.sale-edit-card{width:min(1170px,97vw)}
+.sale-edit-card .sale-edit-line{border:2px solid #94a3b8;border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.sale-line-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) 80px 110px 110px minmax(0,1.2fr) minmax(0,1.1fr) 34px;gap:6px;align-items:end}
+.sale-line-row>*{min-width:0;grid-column:auto!important}
+.sale-line-row label{display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;font-weight:600;color:#475569}
+.sale-line-row select,.sale-line-row input{width:100%;min-width:0;min-height:34px;padding:5px 7px}
+.sale-line-row .sale-f-amount{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:#475569}
+.sale-line-row .sale-f-amount strong{min-height:34px;display:flex;align-items:center;justify-content:flex-end;font-size:14px;color:#0f172a}
+.sale-line-row .sale-line-remove{min-height:34px;padding:0;font-size:18px}
+@media(max-width:900px){.sale-line-row{grid-template-columns:1fr 1fr 1fr}.sale-line-row .sale-f-product,.sale-line-row .sale-f-pallet{grid-column:span 3!important}}
+.history-price{width:110px;text-align:right;padding:6px 8px;border:1px solid #ccd9e8;border-radius:6px}
+.commerce-overlay.sd-behind{display:none!important}
+.sale-edit-adds{display:flex;gap:8px;flex-wrap:wrap}
+.account-btns{display:flex;gap:6px;justify-content:flex-end}.account-edit{padding:8px;background:#f5f9ff;border-radius:8px}
+.service-badge{background:#ede9fe;color:#5b21b6}
+/* Mọi bảng: nền tiêu đề / dòng tổng trắng thay cho xanh nhạt (04/12/2026) */
+.data-table th,.data-table thead th,.tt-sum th,.kk-table th,.acct-table tr.acct-head td,.acct-table tr.acct-sum td,.acct-table tr.acct-l2 td{background:#fff!important}
+.data-table th.tt-th:hover{background:#f6f8fa!important}
+/* Hàng hoá, Sổ quỹ: nền dòng bảng trắng (04/12/2026) */
+.product-total-row,.product-total-row>td,.cash-all-total td,.zero-toggle-row td,.cash-line{background:#fff!important}
+/* Trang Khách hàng: tiêu đề cột căn giữa; ngày của nợ đầu / cuối kỳ xuống dòng dưới (05/12/2026) */
+.customer-table thead tr:not(.tt-sum) th{text-align:center!important;vertical-align:middle!important}
+.customer-table thead th small{display:block;font-weight:600;text-transform:none;letter-spacing:0;margin-top:2px}
+/* Nhập giá vốn: menu Xuất file Excel */
+.cost-export{position:relative;display:inline-block}
+.cost-export-menu{position:absolute;bottom:calc(100% + 6px);left:0;z-index:5;width:320px;background:#fff;border:1px solid #ccd9e8;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;display:flex;flex-direction:column}
+.cost-export-menu[hidden]{display:none}
+.cost-export-menu button{all:unset;cursor:pointer;padding:8px 10px;border-radius:6px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.cost-export-menu button:hover{background:#eef5ff}
+.cost-export-menu small{color:#667;font-size:12px;line-height:1.35}
+.kq-chip{font-size:10px;padding:1px 6px;background:#e7f6ee;color:#137a43;border-radius:999px;margin-left:4px;font-weight:700;vertical-align:middle}
+
+/* Logo Minh Khoa: ô "MK" ở màn hình đăng nhập và góc trên app hiện ảnh logo; nền đăng nhập có logo mờ. */
+.cloud-logo,.brand-mark{background:url(logo.png) center/contain no-repeat!important;color:transparent!important;font-size:0!important;border-radius:0!important;box-shadow:none!important}
+.cloud-logo{width:64px!important;height:72px!important;margin:0 auto 6px}
+.cloud-login-card:has(.cloud-logo)>h1{text-align:center}
+.cloud-login{isolation:isolate}
+.cloud-login::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(logo.png) center/min(78vmin,620px) no-repeat;opacity:.07}
+.cloud-login-card{position:relative}
+.cloud-login-card{width:min(430px,100%)!important}
+@media(max-width:600px){.cloud-login::before{background-size:150vw;opacity:.08}}
+
+/* Sếp (chỉ xem) trên điện thoại: thanh tab ở đáy, bảng khách hàng gọn (ẩn mã KH, giữ cột tên khi kéo ngang). */
+.boss-tabs{display:none}
+@media(max-width:760px){
+body.role-report .boss-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #dfe5ec;box-shadow:0 -4px 18px #16314b14;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+.boss-tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font:700 11.5px/1.1 inherit;color:#687386;border-radius:12px;cursor:pointer}
+.boss-tabs button span{font-size:19px;line-height:1}
+.boss-tabs button.active{color:#0877e8;background:#e8f2fe}
+body.role-report #sidebar-toggle{display:none}
+body.role-report:has(.commerce-overlay) .boss-tabs,body.role-report:has(.modal:not(.hidden)) .boss-tabs{display:none}
+body.role-report{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body.role-report #customer-table tr>:nth-child(2){display:none}
+body.role-report #customer-table tr>:nth-child(3){position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #dfe5ec;min-width:132px;max-width:150px;white-space:normal}
+body.role-report #customer-table thead tr>:nth-child(3){background:#f5f8fb}
+}
+/* Logo MK trên thanh xanh đậm: đặt trên ô trắng bo góc để không bị chìm (08/12/2026). */
+.brand .brand-mark{background:#fff url(logo.png) center/82% no-repeat!important;border-radius:9px!important;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)!important;width:34px!important;height:34px!important;flex:0 0 34px}
+/* Dự kiến hết hàng */
+.product-stock-table td.runout{white-space:nowrap}.product-stock-table td.runout small{color:var(--muted);margin-left:4px}
+.runout.red{color:var(--red);font-weight:600}.runout.amber{color:var(--amber);font-weight:600}.product-stock-table td.runout.slow{color:var(--muted);font-style:italic}
+.runout-note .runout{padding:0 4px;border-radius:4px}
+
+/* Bảng gọn trên điện thoại (mobile-tables.js) */
+table.mt-h0 [data-mtc="0"]{display:none!important}table.mt-h1 [data-mtc="1"]{display:none!important}table.mt-h2 [data-mtc="2"]{display:none!important}table.mt-h3 [data-mtc="3"]{display:none!important}table.mt-h4 [data-mtc="4"]{display:none!important}table.mt-h5 [data-mtc="5"]{display:none!important}table.mt-h6 [data-mtc="6"]{display:none!important}table.mt-h7 [data-mtc="7"]{display:none!important}table.mt-h8 [data-mtc="8"]{display:none!important}table.mt-h9 [data-mtc="9"]{display:none!important}table.mt-h10 [data-mtc="10"]{display:none!important}table.mt-h11 [data-mtc="11"]{display:none!important}table.mt-h12 [data-mtc="12"]{display:none!important}table.mt-h13 [data-mtc="13"]{display:none!important}table.mt-h14 [data-mtc="14"]{display:none!important}table.mt-h15 [data-mtc="15"]{display:none!important}table.mt-h16 [data-mtc="16"]{display:none!important}table.mt-h17 [data-mtc="17"]{display:none!important}table.mt-h18 [data-mtc="18"]{display:none!important}table.mt-h19 [data-mtc="19"]{display:none!important}table.mt-h20 [data-mtc="20"]{display:none!important}table.mt-h21 [data-mtc="21"]{display:none!important}table.mt-h22 [data-mtc="22"]{display:none!important}table.mt-h23 [data-mtc="23"]{display:none!important}
+@media(max-width:760px){table.mt-collapsed tbody tr{cursor:pointer}table[data-mt-first="0"] tbody td[data-mtc="0"]::after,table[data-mt-first="1"] tbody td[data-mtc="1"]::after,table[data-mt-first="2"] tbody td[data-mtc="2"]::after,table[data-mt-first="3"] tbody td[data-mtc="3"]::after,table[data-mt-first="4"] tbody td[data-mtc="4"]::after,table[data-mt-first="5"] tbody td[data-mtc="5"]::after,table[data-mt-first="6"] tbody td[data-mtc="6"]::after,table[data-mt-first="7"] tbody td[data-mtc="7"]::after,table[data-mt-first="8"] tbody td[data-mtc="8"]::after,table[data-mt-first="9"] tbody td[data-mtc="9"]::after,table[data-mt-first="10"] tbody td[data-mtc="10"]::after,table[data-mt-first="11"] tbody td[data-mtc="11"]::after,table[data-mt-first="12"] tbody td[data-mtc="12"]::after,table[data-mt-first="13"] tbody td[data-mtc="13"]::after,table[data-mt-first="14"] tbody td[data-mtc="14"]::after,table[data-mt-first="15"] tbody td[data-mtc="15"]::after,table[data-mt-first="16"] tbody td[data-mtc="16"]::after,table[data-mt-first="17"] tbody td[data-mtc="17"]::after,table[data-mt-first="18"] tbody td[data-mtc="18"]::after,table[data-mt-first="19"] tbody td[data-mtc="19"]::after,table[data-mt-first="20"] tbody td[data-mtc="20"]::after,table[data-mt-first="21"] tbody td[data-mtc="21"]::after,table[data-mt-first="22"] tbody td[data-mtc="22"]::after,table[data-mt-first="23"] tbody td[data-mtc="23"]::after{content:" ›";color:var(--blue);font-weight:700}
+.mt-detail{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:8px 12px;margin:0}.mt-detail dt{color:var(--muted);font-size:13px}.mt-detail dd{margin:0;font-weight:600;word-break:break-word}}
+@media(max-width:900px){.brand .brand-mark{display:block!important;width:30px!important;height:30px!important;flex:0 0 30px}}
+@media(max-width:760px){table.mt-collapsed{min-width:0!important;width:100%!important}}
+@media(max-width:760px){#sales-stockcard-modal,#detail-modal{padding:6px!important;box-sizing:border-box}#sales-stockcard-modal .sales-stockcard-card,#detail-modal .modal-card{width:100%!important;max-width:100%!important;box-sizing:border-box}}
+/* Dự báo & cảnh báo (forecast.js) */
+.forecast-dialog{width:min(1280px,98vw)!important}.fc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.fc-note{font-size:13px;line-height:1.5;margin:6px 0}
+.fc-chips{display:flex;gap:6px;flex-wrap:wrap}.chip-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}.chip-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.g-badge{display:inline-block;min-width:30px;text-align:center;border-radius:6px;padding:2px 6px;font-weight:700;font-size:12px}.g-I{background:#dcfce7;color:#166534}.g-II{background:#fef3c7;color:#92400e}.g-III{background:#fee2e2;color:#991b1b}
+.chip-btn.g-I.on,.chip-btn.g-II.on,.chip-btn.g-III.on{color:#fff}.chip-btn.g-I.on{background:#16a34a;border-color:#16a34a}.chip-btn.g-II.on{background:#d97706;border-color:#d97706}.chip-btn.g-III.on{background:#dc2626;border-color:#dc2626}
+.fc-table th.fc-basis,.fc-table td.fc-basis{background:#eef5ff}.fc-table .up{color:var(--green);font-weight:600}.fc-table .down,.fc-table td.down{color:var(--red);font-weight:600}
+.fc-total td{background:#f1f6fd}.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}.fc-grid h3{font-size:14px;margin:0 0 6px}.fc-grid p{display:flex;justify-content:space-between;gap:10px;margin:4px 0;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.churn-alert{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 14px;border-radius:10px;border:1px solid #f5c26b;background:#fff7e6;color:#8a4b00;font:inherit;font-size:14px;cursor:pointer}
+/* Tìm kiếm chung (global-search.js) */
+.gs-open{margin-left:auto;display:flex;align-items:center;gap:8px;height:36px;min-width:280px;padding:0 10px 0 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.gs-open:hover{background:rgba(255,255,255,.24)}.gs-open svg,.gs-box svg,.gs-empty svg,.mc-filter-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:0 0 auto}
+.gs-open-text{flex:1;text-align:left;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gs-open kbd{font:600 11px/1 inherit;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.2)}
+.topbar .gs-open+.shop-pill{margin-left:10px}
+.gs-overlay{position:fixed;inset:0;z-index:400;background:rgba(15,23,42,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.gs-panel{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.35);overflow:hidden}
+.gs-top{display:flex;gap:10px;align-items:center;padding:14px 14px 10px}.gs-box{flex:1;display:flex;align-items:center;gap:8px;border:2px solid var(--blue);border-radius:12px;padding:0 12px;height:46px;color:var(--muted)}
+.gs-box input{flex:1;border:0;outline:0;font:inherit;font-size:17px;background:transparent;color:var(--ink);min-width:0}.gs-cancel{border:0;background:none;color:var(--blue);font:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:8px 4px}
+.gs-tabs{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}.gs-tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.gs-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.gs-list{overflow:auto;padding:4px 0 10px}.gs-count{margin:8px 16px 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.gs-item{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:flex-start;text-align:left;border:0;border-bottom:1px solid #eef1f5;background:#fff;padding:12px 16px;font:inherit;cursor:pointer}.gs-item:hover,.gs-item:focus{background:#f3f8ff;outline:0}
+.gs-l{display:flex;flex-direction:column;gap:3px;min-width:0}.gs-l b{font-size:16px}.gs-l small{color:var(--muted);font-size:13.5px}.gs-more{color:#334155!important}.gs-r{font-weight:700;font-size:16px;white-space:nowrap;text-align:right}.gs-r small{font-weight:500;font-size:12px;color:#687386;margin-right:3px}.gs-r small.gs-sub{display:block;margin:2px 0 0}
+.gs-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px;color:var(--muted)}.gs-empty svg{width:56px;height:56px;color:var(--blue);background:#eaf3ff;border-radius:50%;padding:14px}
+@media(max-width:900px){.gs-open{min-width:0;width:40px;height:40px;justify-content:center;padding:0;border-radius:12px}.gs-open-text,.gs-open kbd{display:none}.gs-open svg{width:20px;height:20px}}
+@media(max-width:760px){.gs-overlay{padding:0;background:#fff}.gs-panel{width:100%;max-height:none;height:100%;border-radius:0;box-shadow:none}.gs-top{padding-top:max(14px,env(safe-area-inset-top))}}
+body.gs-on{overflow:hidden}
+/* Điện thoại: đầu trang gọn, bộ lọc thu vào nút phễu (mobile-chrome.js) */
+.mc-hidden{display:none!important}
+@media(max-width:760px){
+  #app .page-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  #app .page-head>div:first-child{flex:1 1 100%}
+  #app .page-head .page-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  #app .page-head .page-actions .btn{flex:0 0 auto;min-height:40px}
+  #app .page-head .page-actions .btn.primary{flex:1 1 auto}
+  .mc-more{width:44px;padding:0!important;font-size:22px!important;line-height:1;margin-left:auto}
+  .mc-filter-btn{display:inline-flex!important;align-items:center;gap:6px;border-radius:999px!important}
+  .mc-filter-btn.on{background:#eaf3ff;border-color:var(--blue)}.mc-filter-btn i{font-style:normal;background:var(--blue);color:#fff;border-radius:999px;min-width:18px;height:18px;font-size:11px;display:inline-grid;place-items:center}
+  #app .filters.mc-filters:not(.mc-open){display:none!important}
+  .mc-sheet{align-self:flex-end;width:100%!important;max-width:100%!important;border-radius:16px 16px 0 0!important}
+  .mc-menu{display:flex;flex-direction:column}.mc-menu-item{border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:15px 6px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+}
+/* Hàng sắp hết (trang Hàng hoá) */
+.runout-soon{display:block;width:100%;text-align:left;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1px solid #b9d6fb;background:#eef6ff;color:#0b4f9c;font:inherit;font-size:14px;cursor:pointer}.runout-soon.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.gs-top,.gs-tabs{flex:0 0 auto}.gs-list{flex:1 1 auto;min-height:0}
+
+/* Điện thoại: nút "＋ Thêm …" nổi ở góc dưới bên phải; chi tiết chứng từ nằm trên bảng. */
+@media(max-width:760px){.page-actions .btn.mc-fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;font-size:0;line-height:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(8,119,232,.35)}
+.page-actions .btn.mc-fab::before{content:"+";font-size:32px;line-height:1;font-weight:400}
+.master-detail.doc-md{display:flex;flex-direction:column}.doc-md>.detail-pane{order:-1;position:static;max-height:none;width:100%}.doc-md>*{min-width:0;width:100%}
+.modern-page,.page{padding-bottom:90px}}
+/* Điện thoại: thẻ kho cuộn cả thân cửa sổ (bộ lọc + số liệu + bảng), không khoá chiều cao bảng. */
+@media(max-width:760px){#sales-stockcard-modal .sales-stockcard-card{max-height:calc(100dvh - 12px)!important}
+#sales-stockcard-modal .sales-stockcard-body{display:block!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px}
+#sales-stockcard-modal .stockcard-table-wrap{max-height:none!important;overflow-x:auto!important;overflow-y:visible!important}}
+/* Điện thoại: bảng đã ẩn bớt cột vẫn rộng (tên dài, nhãn, tiêu đề dài) thì cho xuống dòng thay vì đẩy cột số ra ngoài. */
+@media(max-width:760px){table.customer-table.mt-collapsed th,table.customer-table.mt-collapsed td{white-space:normal!important;min-width:0!important}
+table.customer-table.mt-collapsed td.money{white-space:nowrap!important}
+table.customer-table.mt-collapsed .dual-chip{white-space:normal;display:inline-block;max-width:100%}}
+/* Thẻ kho: nút Bộ lọc chỉ dùng trên điện thoại; tồn đầu / nhập-xuất / tồn cuối gọn trong 1 dòng. */
+.sc-filter-btn{display:none}
+@media(max-width:760px){#sales-stockcard-body .sc-filter-btn{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 10px;padding:9px 12px;font-size:14px;text-align:left}
+#sales-stockcard-body .sc-filter-btn svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#sales-stockcard-body .sc-filter-btn span{flex:1;min-width:0;color:#263a57;font-weight:600}
+#sales-stockcard-body .sc-filter-btn i{font-style:normal;font-weight:700;color:#0877e8}
+#sales-stockcard-body:not(.sc-open) .sc-quick,#sales-stockcard-body:not(.sc-open) .filters{display:none!important}
+#sales-stockcard-body .stockcard-product-name{margin:0 0 2px}
+#sales-stockcard-body .stock-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+#sales-stockcard-body .stock-summary>div{padding:8px 8px!important;min-height:0!important;border-radius:10px}
+#sales-stockcard-body .stock-summary span{font-size:11px;line-height:1.25;display:block}
+#sales-stockcard-body .stock-summary strong{font-size:15px!important;line-height:1.25;margin-top:3px;display:block;overflow-wrap:anywhere}}
+/* Dòng tiền dự kiến trên điện thoại: đủ 4 cột (Hiện tại, 15 ngày, 30 ngày) trong bề ngang màn hình. */
+@media(max-width:760px){#fc-cash{min-width:0!important;width:100%;font-size:12.5px}
+#fc-cash th,#fc-cash td{white-space:normal!important;padding:7px 5px!important;min-width:0!important}
+#fc-cash td.money,#fc-cash td.money b{white-space:nowrap!important;font-size:12px}
+#fc-cash th{font-size:10.5px;letter-spacing:0}
+#fc-cash td:first-child{width:28%}}
+/* Điện thoại: bộ lọc / nút trong cửa sổ công nợ khách, NCC, Lịch sử phiếu nhập thu gọn. */
+.mc-dlg-filter{display:none}
+@media(max-width:760px){.commerce-body .mc-dlg-filter{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0;padding:9px 12px;font-size:14px;text-align:left;border-radius:10px}
+.commerce-body .mc-dlg-filter svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.commerce-body .mc-dlg-filter span{flex:1;min-width:0;color:#263a57;font-weight:600}
+.commerce-body .mc-dlg-filter i{font-style:normal;font-weight:700;color:#0877e8;white-space:nowrap}
+.commerce-body .mc-dlg-hide{display:none!important}
+.commerce-body .debt-act-cluster{display:flex;flex-wrap:nowrap;gap:8px;width:100%}
+.commerce-body .debt-act-cluster .btn.primary{flex:1 1 auto;justify-content:center}
+.commerce-body .debt-act-cluster .mc-more{flex:0 0 44px;margin-left:0}}
+/* Điện thoại: hoá đơn bán dạng thẻ (document-view.js kvBody). */
+@media(max-width:760px){.kv-dialog .commerce-body{background:#eef2f7;padding:10px!important}
+.kv-doc{display:flex;flex-direction:column;gap:10px}
+.kv-card{background:#fff;border-radius:14px;padding:12px 14px}
+.kv-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.kv-head b{font-size:18px;display:block}.kv-head small{color:#4b5a6e;font-size:14px}
+.kv-status{background:#e3f6e8;color:#137333;font-weight:700;border-radius:8px;padding:5px 9px;font-size:14px;white-space:nowrap}.kv-status.off{background:#fde8e8;color:#b42318}
+.kv-cust{display:flex;align-items:center;gap:12px}.kv-cust b{font-size:17px}
+.kv-avatar{width:42px;height:42px;border-radius:50%;background:#e6f0fc;display:grid;place-items:center;flex:0 0 auto}.kv-avatar svg{width:24px;height:24px;fill:#2f7de1}
+.kv-lines{padding:4px 14px}.kv-line{padding:11px 0;border-bottom:1px solid #e5ebf2}.kv-lines>.kv-line:last-of-type,.kv-lines [data-kv-box]>.kv-line:last-child{border-bottom:0}
+.kv-line-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.kv-line-name b{font-size:15.5px;font-weight:600}
+.kv-unit{background:#eef1f5;border-radius:6px;padding:1px 7px;font-size:13px;color:#4b5a6e}
+.kv-code{display:block;color:#6b7a8d;margin:3px 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.kv-row span{color:#33435a}.kv-row b{font-size:16px}
+.kv-note{background:#f3f5f8;border-radius:8px;padding:6px 9px;margin-top:6px;color:#4b5a6e;font-size:13.5px}
+.kv-expand{display:flex;justify-content:center;width:100%;border:0;border-top:1px solid #e5ebf2;background:none;padding:11px 0 7px;font:inherit;font-size:15px;color:#23324a;cursor:pointer}
+.kv-expand::before{content:"↓";margin-right:8px}.kv-expand.on::before{content:"↑"}
+.kv-more .kv-expand{border-top:0;padding-top:4px}.kv-more [data-kv-box]:not([hidden])+.kv-expand{border-top:1px solid #e5ebf2;margin-top:6px}
+.kv-totals p{display:flex;justify-content:space-between;margin:0;padding:9px 0;border-bottom:1px solid #e5ebf2}.kv-totals p:last-child{border-bottom:0}
+.kv-totals .kv-strong span,.kv-totals .kv-strong b{font-weight:700}.kv-totals .kv-blue b{color:#0877e8}
+.kv-badge{font-style:normal;border:1px solid #9aa7b8;border-radius:999px;padding:0 6px;font-size:12px;margin-left:4px}
+.kv-notecard small{color:#6b7a8d}.kv-notecard p{margin:4px 0 0}
+.kv-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0}.kv-info dt{color:#6b7a8d;font-size:13px}.kv-info dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.kv-dialog .modal-actions{position:sticky;bottom:-10px;background:#eef2f7;padding:8px 0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.kv-dialog .modal-actions .btn{flex:1 1 auto}}
+/* Điện thoại: bảng khách hàng, NCC, công nợ giữ đủ cột như máy tính, kéo ngang (cột tên dính bên trái). */
+@media(max-width:760px){#app .customer-table-wrap,.commerce-body .commerce-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.customer-table{min-width:760px!important;width:max-content!important}
+table.debt-table{min-width:680px!important;width:max-content!important}
+table.debt-space-table{min-width:520px!important}
+table.customer-table td,table.debt-table td{white-space:nowrap}
+table.customer-table td:nth-child(4){white-space:normal;min-width:180px;max-width:240px}}
+/* Bỏ dòng hướng dẫn dưới tiêu đề trang (kế toán đã quen); trang Hạch toán giữ dòng kỳ đang xem. */
+.page-head h1+p{display:none}
+.acct-page .page-head h1+p{display:block}

@@ -1,0 +1,15 @@
+.legacy-import-dialog{width:min(860px,96vw)}
+.legacy-import .legacy-intro{background:#edf6ff;border-radius:8px;padding:10px 14px;font-size:13px;margin:0 0 4px}
+.legacy-import .overview-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.legacy-next{display:grid;gap:4px;font-weight:600;font-size:14px;max-width:320px;margin:4px 0 14px}
+.legacy-next input{font-size:18px;font-weight:700}
+.legacy-stores{border:1px solid #dce4ee;border-radius:9px;padding:10px 14px;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+.legacy-stores legend{font-weight:700;font-size:13px;padding:0 6px}
+.legacy-stores label{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.legacy-stores small{display:inline!important}
+.legacy-import h3{margin:8px 0 2px;font-size:16px}
+.legacy-hint{font-size:13px;color:#59667b}
+.legacy-customers{max-height:320px}
+.legacy-customers td{padding:6px 10px!important;vertical-align:middle}
+.legacy-customers select{width:100%;min-width:180px}
+@media(max-width:650px){.legacy-import .overview-cards{grid-template-columns:1fr 1fr}.legacy-customers td{display:block}.legacy-customers thead{display:none}}
